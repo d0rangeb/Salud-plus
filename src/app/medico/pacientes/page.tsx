@@ -42,7 +42,7 @@ export default function MedicoPacientesPage() {
     // Agrupar por paciente
     const map = new Map<string, PacienteResumen>()
     for (const c of citas ?? []) {
-      const pac = (c.pacientes as { codigo_paciente: string; perfiles: { nombres: string; apellidos: string; dni: string; email: string } | null } | null)
+      const pac = (c.pacientes as unknown as { codigo_paciente: string; perfiles: { nombres: string; apellidos: string; dni: string; email: string } | null } | null)
       if (!pac) continue
       const perf = pac.perfiles
       if (!perf) continue

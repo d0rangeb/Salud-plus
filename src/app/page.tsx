@@ -15,7 +15,7 @@ export default async function RootPage() {
     .eq('id', user.id)
     .single()
 
-  const rol = (perfil?.roles as { nombre: string } | null)?.nombre
+  const rol = (perfil?.roles as unknown as { nombre: string } | null)?.nombre
 
   if (rol === 'admin')   redirect('/admin/dashboard')
   if (rol === 'medico')  redirect('/medico/dashboard')
